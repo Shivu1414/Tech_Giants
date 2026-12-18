@@ -1,0 +1,41 @@
+1. OOP's stands for Object oriented programming is nothing but just a model to write the code in structure format, that makes the code to reusable and clean.
+
+2. There is mainly two types of programming models:
+    a. OOP's (Structural programming)
+    b. Procedural programming
+
+3. OOP's Programming : When we are design the software using structural programming (oops) then mainly we focus on classes and objects.
+
+4. Procedural Programming : When we are design the software using procesural programming then mainly we focus on functions and logics.
+
+5. Why OOP's : 
+    a. Easy code manage
+    b. Better reusability
+    c. Faster and secure
+
+6. OOP's Example :
+    Class Auth{
+
+        login(){
+        }
+        signup(){
+        }
+        logout(){
+        }
+    }
+
+7. Procedural Programming Example :
+
+    login(){
+    }
+    signup(){
+    }
+    logout(){
+    }
+
+8. Important Points :
+    a. PHP suppoerts 2 models for code.
+    b. OOP's and Procedural.
+    c. Now most developers are used OOP's.
+    d. Even PHP framworks use OOP's like Laravel, Symfony.
+    E. Many programming languages support OOP's.

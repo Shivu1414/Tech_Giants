@@ -1,0 +1,58 @@
+Sample table: employees
+
+    id	     name	     salary	       department
+    1	     Rahul	     30000	       IT
+    2	     Amit	     40000	       HR
+    3	     Priya	     50000	       IT
+    4	     Neha	     35000	       HR
+    5	     Rohit	     60000	       Sales
+
+
+1. Display all records from the employees table.
+
+    SELECT * FROM employees;
+
+
+2. Display only employee names and salaries.
+
+    SELECT name, salary FROM employees;
+
+
+3. Find employees whose salary is greater than 35000.
+
+    SELECT * FROM employees WHERE salary > 35000;
+
+
+4. Find employees working in the IT department.
+
+    SELECT * FROM employees WHERE department = 'IT';
+
+
+5. Display employees in descending order of salary.
+
+    SELECT * FROM employees ORDER BY salary DESC;
+
+
+6. Find the highest salary from employees.
+
+    SELECT MAX(salary) AS highest_salary FROM employees;
+
+
+7. Find the lowest salary from employees.
+
+    SELECT MIN(salary) AS lowest_salary FRPM employees;
+
+
+8. Count the total number of employees.
+
+    SELECT COUNT(*) AS total_employees FROM employees;
+
+
+9. Find the average salary of employees.
+
+    SELECT AVG(salary) AS average_salary FROM employees;
+
+
+10. Find the total number of employees in each department.
+
+    SELECT department, COUNT() FROM employees GROUP BY department; 

@@ -1,0 +1,77 @@
+1. Basic MySQL query structure : A MySQL query generally follows this structure
+
+    SELECT column_name
+    FROM table_name
+    WHERE condition
+    GROUP BY column_name
+    HAVING condition
+    ORDER BY column_name ASC/DESC
+    LIMIT number;
+
+
+2. Understand each SQL keyword
+
+    Keyword	         =>          Purpose
+    SELECT	                     Fetch data from a table
+    FROM	                     Specify the table name
+    WHERE	                     Apply conditions
+    GROUP BY	                 Group similar records
+    HAVING	                     Apply conditions on groups
+    ORDER BY                	 Sort records
+    LIMIT	                     Restrict the number of records
+    INSERT INTO          	     Insert new records
+    UPDATE	                     Update existing records
+    DELETE	                     Delete records
+
+
+3. SQL query categories
+
+    Category	      Full form                                 	Purpose
+    DDL	              Data Definition Language	                    Create or modify tables
+    DML	              Data Manipulation Language	                Insert, update, delete data
+    DQL	              Data Query Language	                        Retrieve data
+    DCL	              Data Control Language	                        Manage permissions
+    TCL	              Transaction Control Language	                Manage transactions
+
+
+4. Common SQL clauses to remember
+
+    SELECT
+    FROM
+    WHERE
+    AND
+    OR
+    IN
+    BETWEEN
+    LIKE
+    GROUP BY
+    HAVING
+    ORDER BY
+    LIMIT
+
+
+
+Example table: employees
+    Suppose we have an employees table:
+
+        id	        name	        salary	        department
+        1	        Rahul	        30000	        IT
+        2	        Amit	        40000	        HR
+        3	        Priya	        50000	        IT
+        4	        Neha	        35000	        HR
+        5	        Rohit	        60000	        Sales
+
+    How a SELECT query works: 
+
+        SELECT name, salary
+        FROM employees
+        WHERE salary > 35000
+        ORDER BY salary DESC
+        LIMIT 3;
+
+    Execution order:
+        FROM – Select the employees table.
+        WHERE – Filter employees whose salary is greater than 35000.
+        SELECT – Select name and salary.
+        ORDER BY – Sort salary in descending order.
+        LIMIT – Display only 3 records.

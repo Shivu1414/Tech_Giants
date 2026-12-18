@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Factorial</title>
+
+    <script>
+        function factorial(item){
+            if(item === 1){
+                return 1;
+            }
+
+            let result = item * factorial(item -1);
+            return result;
+        }
+
+        let data = 5;
+        console.log(factorial(data));
+        console.warn(factorial(data));
+
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

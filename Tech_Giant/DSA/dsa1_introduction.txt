@@ -1,0 +1,35 @@
+1. DS : Data Structure is to organizing the data in efficiant manner so that can be accessed, managed and utilized effectively.
+
+
+
+2. Types of Data Structure :
+
+    a. Primitive DS : int, char, bool, float, pointer etc.
+
+    b. Non-Primitive DS :
+        i. Array
+        ii. Lists
+        iii. Files
+
+            ii. Lists : It is two types (Linear and Non-linear)
+
+                i. Linear Lists : Operation can perform only from end side.
+                    Queues
+                    Stacks
+
+                ii. Non-linear Lists : Operation can perform from any where.
+                    Trees
+                    Graphs
+
+
+
+3. Operations of Data Structure : Mainly these 6 operations mostly perform
+    a. Traversal
+    b. Merging
+    c. Insertion
+    d. Searching
+    e. Sorting
+    f. Deletion
+
+
+

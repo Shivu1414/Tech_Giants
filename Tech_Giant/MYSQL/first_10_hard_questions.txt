@@ -1,0 +1,67 @@
+employees :
+
+    id	        name	        salary	        department_id	    manager_id
+    1	        Rahul	        30000	        1	                NULL
+    2	        Amit	        40000	        2	                1
+    3	        Priya	        50000	        1	                1
+    4	        Neha	        35000	        2	                2
+    5	        Rohit	        60000	        3	                1
+    6	        Karan	        50000	        1	                3
+    7	        Simran	        70000	        3	                5
+    8	        Mohit	        45000	        2	                2
+    9	        Ankit	        80000	        1	                3
+    10	        Pooja	        55000	        3	                5
+
+
+1. Find the second-highest salary in each department without using LIMIT.
+
+    select salary, department_id from (select salary, department_id, dense_rank() over (partition by department_id order by salary desc) as salary_rank from employees)
+    as ranked_employees where salary_rank = 2;
+
+    select department_id, max(salary) as second_highest_salary from employees e1 where salary < (select max(salary) from employees e2 where e2.department_id = e1.department_id) group by department_id;
+
+
+2. Find the employees earning more than the average salary of their department, but less than the company's overall average salary.
+
+    select * from employees e1 where salary > (select avg(salary) from employees e2 where e1.department_id = e2.department_id) and salary < (select avg(salary) from employees);
+
+
+3. Find the top 3 highest-paid employees in each department, including employees with the same salary.
+
+    select name, salary, department_id from (select name, salary, department_id, dense_rank() over (partition by department_id order by salary desc)
+    as salary_rank from employees) as ranked_employees where salary_rank <= 3;
+
+
+4. Find employees who earn more than their manager and also have a salary greater than the department average.
+
+    select e1.* from employees e1 join employees e2 on e1.manager_id = e2.id where e1.salary > e2.salary and e1.salary > (select avg(salary) from employees where department_id = e1.department_id);
+
+
+5. Find departments where every employee earns more than 30000.
+
+    select department_id from employees group by department_id having min(salary) > 30000;
+
+
+6. Find consecutive employees based on their joining dates.
+
+    select distinct e1.name, e1.id, e1.salary, e1.joining_date from employees e1 join employees e2 on abs(datediff(e1.joining_date, e2.joining_date)) = 1; 
+
+
+7. Find the department with the second-highest total salary expenditure.
+
+    select e1.department_id, total_salary from (select department_id, sum(salary) as total_salary, dense_rank() over (order by sum(salary) desc) 
+    as salary_rank from employees where department_id is not null group by department_id) as ranked_employees where salary_rank = 2;
+
+
+8. Find duplicate employee records based on name and department, and keep only the record with the smallest ID.
+
+
+
+
+9. Find the complete management hierarchy of every employee.
+
+
+
+
+10. Find the maximum salary difference between any two employees in each department.
+

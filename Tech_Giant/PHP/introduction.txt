@@ -1,0 +1,34 @@
+1. PHP Syntax : Can write the code in between the this syntax <?php ?>.
+
+
+2. Comments 
+   Single Line : //
+   Multiline : /*  */
+
+
+3. Variables : PHP variables start with $.
+
+
+4. PHP is loosly typed language, in which we did not decide the data type because it consider depending upon the value.
+
+
+5. PHP support Datatype : string, int, float, bool, array, object, null, resource (references external resources), mixed (any value).
+
+
+6. Get the Datatype : var_dump() function returns datatype and its value.
+
+
+7. echo and print : In PHP, there is two ways to output data on the screen that is echo and print.
+    a. echo has no return value but print has return value 1 so it can be used in expressions.
+    b. echo is marginally faster than print.
+    c. echo can take multiple parameters, while print can take only one.
+
+    Ex: i. Using echo (multiple parameters)
+            echo "Hello", " Shivam", " Welcome to PHP";
+
+        ii. Using print (only one argument)
+            print "Hello Shivam";
+            
+            print "Hello", " Shivam"; (Syntax error)
+
+

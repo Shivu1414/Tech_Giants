@@ -1,0 +1,3 @@
+1. Recursion : 
+    a. Recursion word is form from two different words like Re-cursion, it means repeat something again and again.
+    b. A function who is calling itself again and again called recursion.

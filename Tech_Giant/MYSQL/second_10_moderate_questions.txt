@@ -1,0 +1,83 @@
+1. Find the fourth-highest distinct salary.
+
+    select salary from employees order by salary desc limit 1 offset 3;
+
+
+2. Find employees who earn the same salary.
+
+    select e1.name, e2.name, e1.salary from employees e1 join employees e2 on e1.salary = e2.salary and e1.id < e2.id;
+
+
+3. Find departments with zero employees.
+
+    select d.* from departments d left join employees e on d.id = e.department_id where e.department_id IS null;
+
+
+4. Find the department with the highest number of employees.
+
+    select department_id, count(*) as total_employees from employees group by department_id order by total_employees desc limit 1;
+
+
+5. Find employees who joined the same department as Rahul.
+
+    select e.* from employees e where e.department_id = (select e2.department_id from employees e2 where e2.name = "Rahul" ) and name <> "Rahul";
+
+
+6. Find employees whose salary is between the minimum and maximum salary of the IT department.
+
+    select e.* from employees e join departments d on e.department_id = d.id where d.department_name = "IT" and 
+    e.salary > (SELECT MIN(e2.salary) FROM employees e2 JOIN departments d2 ON e2.department_id = d2.id WHERE d2.department_name = 'IT') 
+    and e.salary < (select max(e2.salary) from employees e2 join department d2 on e2.department_id = d2.id where d2.department_name = "IT");
+
+    select * from employees where salary > (select min(salary) from employees where department_id = 1) and salary < (select max(salary) from employees where department_id = 1)
+
+
+7. Find the department-wise total salary.
+
+    select department_id, sum(salary) from employees group by department_id;
+
+
+8. Find employees who earn more than their manager.
+
+    select e.name as employee_name, e.salary as employee_salary, m.name as manager_name, m.salary as manager_salary from employees e join employees m on m.id = e.manager_id where e.salary > m.salary;
+
+
+9. Find employees who do not have a manager.
+
+    select e.* from employees e left join employees m on e.manager_id = m.id where m.id IS NULL;
+
+    select * from employees where manager_id IS NULL;
+
+
+10. Find the top 2 highest-paid employees in each department.
+
+    select name, salary, department_id from (select name, salary, department_id, 
+    DENSE_RANK() OVER (partition by department_id order by salary desc) as salary_rank from employees) as ranked_employees where salary_rank <=2; 
+
+
+11. Find employees whose names start with the letter 'A'.
+
+    select * from employees where name LIKE "A%";
+
+
+12. Find employees whose salary is greater than the salary of every employee in the HR department.
+
+    select * from employees where salary > (select max(salary) from employees where department_id = 2);
+
+    select * from employees where salary > (select max(e.salary) from employees e join departments d on e.department_id = d.id where department_name = "HR");
+
+
+13. Find the employee with the second-highest salary in each department.
+
+    select name, salary, department_id from (select name, salary, department_id, 
+    dense_rank() over (partition by department_id order by salary desc) as salary_rank from employees) as ranked_employees where salary_rank = 2;
+
+
+14. Find departments where the average salary is greater than 40000.
+
+    select department_id, avg(salary) as department_avg_salary from employees where department_id IS NOT NULL group by department_id having department_avg_salary > 40000;
+
+
+15. Find employees whose names contain the letter 'a'.
+
+    select * from employees where name Like '%a%';
